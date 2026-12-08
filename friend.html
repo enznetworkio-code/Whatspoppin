@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080707">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Open a friend link in the What’s Poppin iPhone app.">
+  <meta property="og:site_name" content="What’s Poppin">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="You’re invited to What’s Poppin">
+  <meta property="og:description" content="Open the iPhone app to review your friend’s profile.">
+  <meta property="og:image" content="https://www.whatspoppin.site/assets/wp-mark.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="The What’s Poppin WP logo">
+  <title>You’re invited to What’s Poppin</title>
+  <link rel="icon" type="image/png" href="assets/wp-mark.png">
+  <link rel="stylesheet" href="assets/legal.css">
+  <style>
+    .invite-wrap { max-width: 620px; }
+    .invite-header { padding-block: 18px; border-bottom: 1px solid var(--s3); }
+    .invite-main { padding-block: clamp(34px, 9vw, 68px) 32px; }
+    h1 { margin: 0 0 14px; font-size: clamp(32px, 8vw, 53px); letter-spacing: -.035em; }
+    .invite-card { padding: clamp(18px, 5vw, 32px); border: 1px solid var(--s3); border-radius: 24px; background: var(--s1); }
+    .invite-card p { line-height: 1.5; }
+    .invite-actions { display: grid; gap: 16px; margin-top: 22px; }
+    .open-app, .copy-code { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 12px; color: var(--tx); font: inherit; font-weight: 720; }
+    .open-app { background: #922822; border: 1px solid #bf4b41; text-decoration: none; text-align: center; }
+    .open-app:hover { background: #a5342b; }
+    .code-label { display: block; font-size: .875rem; font-weight: 680; color: var(--link); margin-bottom: 6px; }
+    .code-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .code-value { flex: 1 1 9rem; min-width: 0; max-width: 100%; padding: 10px 12px; color: var(--tx); background: var(--s2); border: 1px solid #51413e; border-radius: 12px; font: 700 1rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .04em; user-select: text; }
+    .copy-code { cursor: pointer; background: var(--s2); border: 1px solid #66524e; }
+    .copy-code:hover { border-color: var(--link); }
+    .invite-card .code-help, .invite-card .copy-status { margin: 8px 0 0; color: var(--mu); font-size: .9rem; }
+    .copy-status:empty { display: none; }
+    .waitlist { margin-top: 20px; font-size: .9375rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="wrap invite-wrap">
+    <div class="invite-header">
+      <a class="logo" href="index.html" aria-label="What’s Poppin home">
+        <img src="assets/wp-mark.png" alt="" width="42" height="42">
+        <span>what’s poppin<span aria-hidden="true" style="color:var(--orbit)">.</span></span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap invite-wrap invite-main">
+    <section class="invite-card" aria-labelledby="invite-title">
+      <h1 id="invite-title">Find your friend</h1>
+      <div id="valid-invite" hidden>
+        <p>Open What’s Poppin to review your friend’s profile. You can choose whether to follow.</p>
+        <div class="invite-actions">
+          <a id="open-app" class="open-app">Open What’s Poppin</a>
+          <div>
+            <label class="code-label" for="friend-code">Friend code</label>
+            <div class="code-row">
+              <input id="friend-code" class="code-value" type="text" readonly spellcheck="false" aria-describedby="code-help">
+              <button class="copy-code" id="copy-code" type="button">Copy code</button>
+            </div>
+            <p id="code-help" class="code-help">In the app, go to Search and choose Enter code or link to paste this code.</p>
+            <p id="copy-status" class="copy-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+      <p id="invalid-invite" hidden>Ask your friend for a fresh link or their personal code.</p>
+      <noscript><p>Ask your friend for their personal code to enter in the app’s Search screen.</p></noscript>
+    </section>
+    <p class="waitlist">New to What’s Poppin? <a href="index.html#hero-form">Join the iPhone waitlist</a>.</p>
+  </main>
+  <script>
+    const validInvite = document.getElementById('valid-invite');
+    const invalidInvite = document.getElementById('invalid-invite');
+    const openApp = document.getElementById('open-app');
+    const codeField = document.getElementById('friend-code');
+    const copyStatus = document.getElementById('copy-status');
+
+    function showInvite() {
+      const fragment = window.location.hash.slice(1);
+      const valid = fragment.length === 10 && /^POP-[A-Z0-9]{6}$/.test(fragment);
+      codeField.value = valid ? fragment : '';
+      if (valid) openApp.href = `whatspoppin://friend/${fragment}`;
+      else openApp.removeAttribute('href');
+      validInvite.hidden = !valid;
+      invalidInvite.hidden = valid;
+      copyStatus.textContent = '';
+    }
+
+    document.getElementById('copy-code').addEventListener('click', async () => {
+      const code = codeField.value;
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        if (code === codeField.value) copyStatus.textContent = 'Code copied.';
+      } catch {
+        if (code !== codeField.value) return;
+        codeField.focus({ preventScroll: true });
+        codeField.select();
+        codeField.setSelectionRange(0, code.length);
+        copyStatus.textContent = 'Code selected. Use Copy to save it.';
+      }
+    });
+
+    window.addEventListener('hashchange', showInvite);
+    showInvite();
+  </script>
+</body>
+</html>
