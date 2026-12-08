@@ -1,0 +1,26 @@
+:root{--bg:#080707;--s1:#141010;--s2:#201919;--s3:#332828;--tx:#faf1df;--mu:#aea19c;--orbit:#ff483a;--link:#f0a196;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"Bricolage Grotesque",-apple-system,system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 0}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:24px;letter-spacing:-.06em;color:var(--tx);text-decoration:none}
+.back{font-size:14px;font-weight:600;color:var(--tx);text-decoration:none;padding:8px 16px;border-radius:99px;background:var(--s2);border:1px solid var(--s3)}
+.eyebrow{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;letter-spacing:.08em;color:var(--link);margin-top:34px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.05em;font-weight:800;margin:10px 0 10px}
+.meta{color:var(--mu);font-size:15px}
+.tldr{margin:28px 0 8px;padding:18px 20px;border:1px solid var(--s3);border-radius:20px;background:var(--s1)}
+.tldr b{display:block;margin-bottom:6px}.tldr li{margin:4px 0 4px 18px;color:var(--mu)}.tldr li::marker{color:var(--orbit)}
+h2{font-size:23px;letter-spacing:-.03em;margin:38px 0 8px;line-height:1.2}
+p{color:#d8cbc2;margin:10px 0}
+ul.l{margin:8px 0 8px 22px;color:#d8cbc2}ul.l li{margin:6px 0}ul.l li::marker{color:var(--orbit)}
+strong{color:var(--tx)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}.toc a{font-size:13px;font-weight:600;color:var(--mu);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--s3)}.toc a:hover{color:var(--tx);border-color:var(--orbit)}
+footer{border-top:1px solid var(--s3);margin-top:56px;padding:28px 0 54px;color:var(--mu);font-size:14px}footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}footer a{color:var(--mu)}
+@media(max-width:520px){body{font-size:16px}}
+
+.logo img{display:block;border-radius:9px}
+.back:hover{border-color:var(--link)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
