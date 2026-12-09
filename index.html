@@ -29,33 +29,66 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/frontpage.css">
+  <link rel="stylesheet" href="assets/account-layout.css">
 </head>
 <body>
-  <header id="top" class="site-nav wrap">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="top" class="site-nav masthead wrap">
     <a class="brand" href="#top" aria-label="What's Poppin home">
       <img src="assets/wp-mark.png?v=silver" alt="" width="46" height="46">
       <span>What’s Poppin</span>
     </a>
     <nav aria-label="Main">
-      <a href="#how" class="nav-detail">How it works</a>
+      <a href="#how" class="nav-detail">Explore the app</a>
       <button class="quiet" id="nav-login" type="button">Log in</button>
       <button class="button small" id="nav-account" type="button">Get in early</button>
     </nav>
   </header>
 
-  <main>
-    <section class="hero wrap" id="landing" aria-labelledby="landing-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Early access for iPhone</p>
-        <h1 id="landing-title">See what’s happening <em>nearby.</em></h1>
-        <p class="lead">Discover local photos, share with friends in private Circles, and claim your handle ahead of launch.</p>
+  <main id="main">
+    <section class="front landing wrap visitor" id="landing" aria-labelledby="landing-title">
+      <div class="landing-title">
+        <p class="landing-kicker">Early access for iPhone</p>
+        <h1 id="landing-title"><span>What’s</span> <span>happening</span> <em>nearby?</em></h1>
+      </div>
+
+      <div class="photo-deck" aria-label="Original What’s Poppin photos">
+        <div class="photo-deck-stage">
+          <figure id="photo-1" class="photo-frame" data-photo-frame>
+            <img src="assets/img1.jpg" alt="A crowd gathered in a warmly lit room" width="1179" height="2088" fetchpriority="high">
+          </figure>
+          <figure id="photo-2" class="photo-frame" data-photo-frame hidden>
+            <img src="assets/img2.jpg" alt="People gathered in low red light after dark" width="866" height="1551" loading="lazy">
+          </figure>
+          <figure id="photo-3" class="photo-frame" data-photo-frame hidden>
+            <img src="assets/img3.jpg" alt="Another view of people gathered indoors" width="1179" height="2084" loading="lazy">
+          </figure>
+        </div>
+        <div class="photo-deck-footer">
+          <p>From the What’s Poppin archive</p>
+          <div class="photo-controls" aria-label="Choose a photo" hidden>
+            <button type="button" data-photo-target="photo-1" aria-controls="photo-1" aria-pressed="true" aria-label="Show photo 1">01</button>
+            <button type="button" data-photo-target="photo-2" aria-controls="photo-2" aria-pressed="false" aria-label="Show photo 2">02</button>
+            <button type="button" data-photo-target="photo-3" aria-controls="photo-3" aria-pressed="false" aria-label="Show photo 3">03</button>
+          </div>
+          <p class="sr-only" data-photo-status aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="landing-entry">
+        <p>Catch what’s happening around you. Share a photo with your Circle. Find the people you actually know.</p>
         <form id="hero-form" class="email-form">
           <label class="sr-only" for="hero-email">Email address</label>
           <input id="hero-email" type="email" autocomplete="email" placeholder="Your email address" maxlength="320" required>
           <button class="button" type="submit">Join the waitlist</button>
         </form>
-        <p class="fine">For ages 18 and up. Your email stays private. Launch updates are optional.</p>
-        <div class="live-card">
+        <p class="fine">For ages 18 and up. Your email stays private.</p>
+      </div>
+
+      <div class="landing-status">
+        <a href="#how" class="downlink">Explore the app <span aria-hidden="true">↓</span></a>
+        <div class="live-card" aria-label="Verified accounts">
           <div class="live-count" id="live-count" aria-hidden="true">—</div>
           <div>
             <p class="live-label"><span class="status-dot offline" id="count-dot" aria-hidden="true"></span><span id="count-status">Checking account count</span></p>
@@ -65,47 +98,35 @@
         <p class="sr-only" id="count-announce" aria-live="polite"></p>
         <button id="count-retry" class="text-link" type="button" hidden>Reconnect counter</button>
       </div>
-      <figure class="hero-visual">
-        <img src="assets/img1.jpg" alt="People gathered together in a warmly lit room" width="1179" height="2088" fetchpriority="high">
-      </figure>
     </section>
 
-    <section class="how wrap" id="how" aria-labelledby="how-title">
-      <div class="section-heading">
-        <h2 id="how-title">Set up before launch.</h2>
-        <p>Your early-access account carries over to the iPhone app.</p>
+    <section class="front field-guide wrap visitor" id="how" aria-labelledby="how-title">
+      <div class="guide-heading">
+        <h2 id="how-title">What’s inside</h2>
+        <p>A local photo feed, private group chats, and a way to find friends by handle, code, or link.</p>
       </div>
-      <div class="steps">
-        <article>
-          <h3>Claim your handle</h3>
-          <p>Verify your email and pick a handle. Add a profile photo and bio when you’re ready.</p>
-        </article>
-        <article>
-          <h3>Make a private Circle</h3>
-          <p>Start a Circle or join with a private invitation. Share your invite code with the people you want to let in.</p>
-        </article>
-        <article>
-          <h3>Find your people</h3>
-          <p>Look up a friend’s handle or share your personal QR code so they can find you.</p>
-        </article>
+      <div class="guide-list">
+        <details open>
+          <summary><span>Nearby</span><span class="guide-toggle" aria-hidden="true"></span></summary>
+          <p>Catch photos people shared around you. Find them in the feed or follow approximate pins on the map. Each post is live for 24 hours.</p>
+        </details>
+        <details>
+          <summary><span>Private Circles</span><span class="guide-toggle" aria-hidden="true"></span></summary>
+          <p>Make a Circle, invite your people, and share photos and updates with the group. Your Circle gets its own chat.</p>
+        </details>
+        <details>
+          <summary><span>Find friends</span><span class="guide-toggle" aria-hidden="true"></span></summary>
+          <p>Share a personal QR code or send your invite link. You can review a profile first and choose who follows you.</p>
+        </details>
       </div>
     </section>
 
-    <section class="app-overview wrap" aria-labelledby="app-title">
-      <div class="section-heading">
-        <h2 id="app-title">A local social app for iPhone</h2>
-        <p>Choose who sees each photo when you post to Nearby or a private Circle.</p>
+    <section class="front handle-strip wrap visitor" aria-labelledby="claim-title">
+      <div>
+        <h2 id="claim-title">Get your handle early.</h2>
+        <p>Set up your profile on the web, then sign in to the iPhone app with the same account.</p>
       </div>
-      <div class="app-features">
-        <article>
-          <h3>Nearby photo feed and map</h3>
-          <p>Discover recent photos in your area. Photos shared with a location appear on the map with an approximate pin.</p>
-        </article>
-        <article>
-          <h3>Private photo sharing and group chat</h3>
-          <p>Share photos with invited friends and catch up in your Circle’s private chat.</p>
-        </article>
-      </div>
+      <a class="button" href="#hero-form">Join the waitlist <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="wrap account-section" id="account" aria-labelledby="account-title" hidden>
@@ -154,7 +175,7 @@
     </section>
   </main>
 
-  <footer class="site-footer wrap">
+  <footer class="site-footer masthead-footer wrap">
     <a class="brand" href="#top">What’s Poppin</a>
     <nav aria-label="Support and legal">
       <a href="mailto:support@whatspoppin.site">support@whatspoppin.site</a>
@@ -163,6 +184,7 @@
       <a href="terms.html">Terms of use</a>
     </nav>
   </footer>
+  <script src="assets/frontpage.js" defer></script>
 
   <dialog id="sheet" aria-labelledby="sheet-title">
     <div class="sheet-top">
