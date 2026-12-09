@@ -181,7 +181,7 @@ h1 em { display: block; font-style: italic; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 62%;
+  object-position: center 93%;
 }
 
 h2 {
@@ -252,7 +252,6 @@ details p { font-size: 1rem; line-height: 1.65; color: var(--muted); margin-top:
 .account-sidebar nav{display:flex;flex-direction:column;gap:3px}
 .account-sidebar nav button{text-align:left;min-height:44px;padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:650}
 .account-sidebar nav button.on,.account-sidebar nav button:hover{color:var(--text);background:var(--field)}
-.scope-note{font-size:.8125rem;color:var(--muted);line-height:1.5;margin:22px 12px 0}
 #account-content{padding:28px 32px;min-width:0}
 .page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:23px}
 .page-heading h3{font-size:27px;letter-spacing:-1px}
@@ -361,13 +360,13 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(7px)}
   h1 { font-size: clamp(3.6rem, 12.8vw, 6rem); margin-block: 19px 22px; }
   .email-form { flex-direction: row; }
   .hero-visual { aspect-ratio: 1.18; }
-  .hero-visual > img { object-position: center 51%; }
+  .hero-visual > img { object-position: center 91%; }
   .live-card { margin-block-start: 23px; }
   .how, .faq, .app-overview { grid-template-columns: 1fr; }
   .account-intro { align-items: flex-start; flex-direction: column; gap: 7px; }
   .account-shell { grid-template-columns: minmax(0, 1fr); }
   .account-sidebar { padding: 10px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .account-sidebar #sidebar-identity, .scope-note { display: none; }
+  .account-sidebar #sidebar-identity { display: none; }
   .account-sidebar nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; }
   .account-sidebar nav button { padding: 7px 4px; text-align: center; font-size: .875rem; overflow-wrap: anywhere; }
   #account-content { padding: 23px 15px; }
