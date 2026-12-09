@@ -30,3 +30,45 @@ if (deck) {
   }
   controls.hidden = false;
 }
+
+const featureSwitch = document.querySelector('[data-feature-switch]');
+if (featureSwitch) {
+  const bar = featureSwitch.querySelector('[role=tablist]');
+  const tabs = Array.from(bar.querySelectorAll('[role=tab]'));
+  const panels = Array.from(featureSwitch.querySelectorAll('[data-feature-panel]'));
+
+  function showFeature(active, animate) {
+    for (const tab of tabs) {
+      const selected = tab === active;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
+    for (const panel of panels) {
+      const selected = panel.id === active.getAttribute('aria-controls');
+      panel.hidden = !selected;
+      panel.classList.toggle('is-entering', selected && animate);
+    }
+  }
+
+  for (const [index, tab] of tabs.entries()) {
+    const panel = panels.find(item => item.id === tab.getAttribute('aria-controls'));
+    panel?.setAttribute('role', 'tabpanel');
+    panel?.setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', () => showFeature(tab, true));
+    tab.addEventListener('keydown', event => {
+      let next;
+      switch (event.key) {
+        case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+        case 'ArrowRight': next = (index + 1) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      showFeature(tabs[next], true);
+      tabs[next].focus();
+    });
+  }
+  showFeature(tabs[0], false);
+  bar.hidden = false;
+}

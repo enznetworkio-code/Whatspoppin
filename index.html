@@ -102,22 +102,36 @@
 
     <section class="front field-guide wrap visitor" id="how" aria-labelledby="how-title">
       <div class="guide-heading">
-        <h2 id="how-title">What’s inside</h2>
-        <p>A local photo feed, private group chats, and a way to find friends by handle, code, or link.</p>
+        <h2 id="how-title">Explore the app.</h2>
+        <p>See what’s happening around you, then take it to the people you want to share it with.</p>
       </div>
-      <div class="guide-list">
-        <details open>
-          <summary><span>Nearby</span><span class="guide-toggle" aria-hidden="true"></span></summary>
-          <p>Catch photos people shared around you. Find them in the feed or follow approximate pins on the map. Each post is live for 24 hours.</p>
-        </details>
-        <details>
-          <summary><span>Private Circles</span><span class="guide-toggle" aria-hidden="true"></span></summary>
-          <p>Make a Circle, invite your people, and share photos and updates with the group. Your Circle gets its own chat.</p>
-        </details>
-        <details>
-          <summary><span>Find friends</span><span class="guide-toggle" aria-hidden="true"></span></summary>
-          <p>Share a personal QR code or send your invite link. You can review a profile first and choose who follows you.</p>
-        </details>
+      <div class="feature-switch" data-feature-switch>
+        <div class="feature-tabs" role="tablist" aria-label="What’s Poppin features" hidden>
+          <button type="button" role="tab" id="feature-tab-nearby" aria-controls="feature-nearby" aria-selected="true"><span aria-hidden="true">⌖</span> Nearby</button>
+          <button type="button" role="tab" id="feature-tab-circles" aria-controls="feature-circles" aria-selected="false" tabindex="-1"><span aria-hidden="true">◎</span> Circles</button>
+          <button type="button" role="tab" id="feature-tab-friends" aria-controls="feature-friends" aria-selected="false" tabindex="-1"><span aria-hidden="true">↗</span> Friends</button>
+        </div>
+        <article class="feature-panel" id="feature-nearby" data-feature-panel>
+          <div class="feature-copy">
+            <h3>Catch it while it’s live.</h3>
+            <p>See photos from your area in Nearby or open their approximate pins on the map. Each post disappears after 24 hours.</p>
+          </div>
+          <img src="assets/img1.jpg" alt="People gathered in a warmly lit room" width="1179" height="2088" loading="lazy">
+        </article>
+        <article class="feature-panel" id="feature-circles" data-feature-panel>
+          <div class="feature-copy">
+            <h3>Keep it in your Circle.</h3>
+            <p>Invite your group to a private space for photos, updates, and chat. Everyone joins with an invite code.</p>
+          </div>
+          <img src="assets/img3.jpg" alt="Friends gathered at an indoor get-together" width="1179" height="2084" loading="lazy">
+        </article>
+        <article class="feature-panel" id="feature-friends" data-feature-panel>
+          <div class="feature-copy">
+            <h3>Connect on your terms.</h3>
+            <p>Share a QR code or an invite link. Open a friend’s profile before you follow, and choose who can follow you.</p>
+          </div>
+          <img src="assets/img2.jpg" alt="A crowd together in low red light" width="866" height="1551" loading="lazy">
+        </article>
       </div>
     </section>
 
