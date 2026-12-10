@@ -5110,7 +5110,43 @@ This typically indicates that your device does not have a healthy Internet conne
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- */var q9="@firebase/firestore",j9="4.20.0";(function(e,t=!0){zm(br),vr(new un("firestore",((n,{instanceIdentifier:s,options:i})=>{let o=n.getProvider("app").getImmediate(),a=new En(new zu(n.getProvider("auth-internal")),new Ku(o,n.getProvider("app-check-internal")),eg(o,s),o);return i={useFetchStreams:t,...i},a._setSettings(i),a}),"PUBLIC").setMultipleInstances(!0)),Dn(q9,j9,e),Dn(q9,j9,"esm2020")})();function J9({read:r,onValue:e,onError:t,visibility:n=document,schedule:s=setTimeout,cancel:i=clearTimeout,intervalMs:o=6e4}){let a=!1,u=!1,l;async function B(){if(!(a||n.hidden||u)){i(l),l=void 0,u=!0;try{let d=await r();!a&&!n.hidden&&e(d)}catch(d){!a&&!n.hidden&&t(d)}finally{u=!1,!a&&!n.hidden&&(l=s(B,o))}}}function h(){i(l),l=void 0,n.hidden||B()}return n.addEventListener("visibilitychange",h),B(),()=>{a=!0,i(l),n.removeEventListener("visibilitychange",h)}}var R6="./signup-count.json";async function K9(r=fetch){let e=new AbortController,t=setTimeout(()=>e.abort(),1e4);try{let n=await r(R6+"?minute="+Math.floor(Date.now()/6e4),{cache:"no-store",credentials:"omit",signal:e.signal});if(!n.ok)throw Error("Count temporarily unavailable");let s=await n.text();if(s.length>1024)throw Error("Invalid count response");let i=JSON.parse(s);if(!i||Object.keys(i).sort().join(",")!=="count,generatedAt,version"||i.version!==1||!Number.isSafeInteger(i.count)||i.count<0||typeof i.generatedAt!="string"||!Number.isFinite(Date.parse(i.generatedAt)))throw Error("Invalid count response");return {value:i.count,verifiedAt:Date.parse(i.generatedAt)}}finally{clearTimeout(t)}}var S6=new Set(["admin","poppin","support","dre","mari","kj","moderator","poppin.hq"]);function Zs(r){return String(r||"").trim().toLowerCase().replace(/^@/,"")}function Xs(r){return/^[a-z0-9._]{3,20}$/.test(r)&&!/^\.|\.$|\.\.|^anon\./.test(r)&&!S6.has(r)}function W9(r){return typeof r=="string"&&/^[A-Za-z0-9_-]{1,128}$/.test(r)}function K0(r){let e=String(r||"").trim();if(e.length>2048)return null;let t=e.toUpperCase();if(/^POP-[A-Z0-9]{6}$/.test(t))return{kind:"code",value:t};if(!e.toLowerCase().startsWith("whatspoppin://")){let n=Zs(e);return Xs(n)?{kind:"handle",value:n}:null}try{let n=new URL(e);if(n.protocol!=="whatspoppin:"||n.username||n.password||n.port||n.hash||n.search||n.pathname.includes("%"))return null;let s=n.pathname.slice(1);if(n.pathname!=="/"+s||s.includes("/"))return null;if(n.hostname==="friend"&&/^POP-[A-Z0-9]{6}$/.test(s))return{kind:"code",value:s};if(n.hostname==="user"&&Xs(s))return{kind:"handle",value:s}}catch{}return null}function W0(r){let e=String(r||"").trim();if(e.length>2048)return null;if(/^https?:\/\//i.test(e))try{let n=new URL(e);if(n.protocol!=="https:"||n.username||n.password||n.hash)return null;e=n.searchParams.get("join")||""}catch{return null}let t=/^(CIR-[A-Z0-9]{6})\.([A-Z0-9]{10})$/.exec(e.toUpperCase());return t?{id:t[1],key:t[2]}:null}function $a(r){let e="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",t="";for(;t.length<r;){let n=crypto.getRandomValues(new Uint8Array(r*2));for(let s of n)s<252&&t.length<r&&(t+=e[s%36])}return t}function Q9(r){return typeof r=="string"&&r.length<=4e4&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r)?r:""}function cn(r){let e=String(r?.code||"");return{"auth/email-already-in-use":"That email already has an account. Choose Log in.","auth/invalid-credential":"The email or password is incorrect.","auth/invalid-login-credentials":"The email or password is incorrect.","auth/wrong-password":"The email or password is incorrect.","auth/user-not-found":"The email or password is incorrect.","auth/weak-password":"Use a longer password with at least 8 characters.","auth/invalid-email":"Enter a valid email address.","auth/too-many-requests":"Too many attempts. Wait a moment and try again.","auth/quota-exceeded":"Firebase has reached its email limit. Try again later.","auth/operation-not-allowed":"This email action is unavailable. Contact support.","auth/network-request-failed":"Check your connection and try again.","auth/requires-recent-login":"Sign out and log in again before changing this.","permission-denied":"This action isn\u2019t allowed. Check verification and the current Firebase rules.",unavailable:"Connection interrupted. Your changes have not been confirmed. Try again.","already-exists":"That name or code was just claimed. Try another."}[e]||r?.message||"Couldn\u2019t complete that. Please try again."}var $9=zl({apiKey:"AIzaSyBXCqCuNjH_wy5hMwMJydH9z65Va90pzT4",projectId:"whatspoppin-161cf",authDomain:"whatspoppin-161cf.firebaseapp.com"}),Q0=class{constructor(){this.auth=IB($9),this.db=ff($9),this.cache=new Map,this.epoch=0}watchUser(e){return iu(this.auth,t=>{this.epoch++,this.cache.clear(),e(t?{uid:t.uid,email:t.email,verified:t.emailVerified}:null)})}watchCount(e,t){return J9({read:()=>K9(),onValue:e,onError:t})}async signup(email,password) {
+ */var q9="@firebase/firestore",j9="4.20.0";(function(e,t=!0){zm(br),vr(new un("firestore",((n,{instanceIdentifier:s,options:i})=>{let o=n.getProvider("app").getImmediate(),a=new En(new zu(n.getProvider("auth-internal")),new Ku(o,n.getProvider("app-check-internal")),eg(o,s),o);return i={useFetchStreams:t,...i},a._setSettings(i),a}),"PUBLIC").setMultipleInstances(!0)),Dn(q9,j9,e),Dn(q9,j9,"esm2020")})();function J9({read:r,onValue:e,onError:t,visibility:n=document,schedule:s=setTimeout,cancel:i=clearTimeout,intervalMs:o=6e4}){let a=!1,u=!1,l;async function B(){if(!(a||n.hidden||u)){i(l),l=void 0,u=!0;try{let d=await r();!a&&!n.hidden&&e(d)}catch(d){!a&&!n.hidden&&t(d)}finally{u=!1,!a&&!n.hidden&&(l=s(B,o))}}}function h(){i(l),l=void 0,n.hidden||B()}return n.addEventListener("visibilitychange",h),B(),()=>{a=!0,i(l),n.removeEventListener("visibilitychange",h)}}
+const signupCountSources = [
+  "./signup-count.json",
+  "https://raw.githubusercontent.com/enznetworkio-code/Whatspoppin/refs/heads/signup-count/signup-count.json",
+];
+async function K9(request = fetch) {
+  const minute = Math.floor(Date.now() / 60000);
+  const results = await Promise.allSettled(signupCountSources.map(async source => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await request(source + "?minute=" + minute, {
+        cache: "no-store",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: controller.signal,
+      });
+      if (!response.ok) throw Error("Count temporarily unavailable");
+      const body = await response.text();
+      if (body.length > 1024) throw Error("Invalid count response");
+      const snapshot = JSON.parse(body);
+      const verifiedAt = typeof snapshot?.generatedAt === "string" && Date.parse(snapshot.generatedAt);
+      if (!snapshot || Object.keys(snapshot).sort().join(",") !== "count,generatedAt,version" ||
+          snapshot.version !== 1 || !Number.isSafeInteger(snapshot.count) ||
+          snapshot.count < 0 || !Number.isFinite(verifiedAt)) {
+        throw Error("Invalid count response");
+      }
+      return {value: snapshot.count, verifiedAt};
+    } finally {
+      clearTimeout(timeout);
+    }
+  }));
+  const snapshots = results.filter(result => result.status === "fulfilled").map(result => result.value);
+  if (!snapshots.length) throw Error("Count temporarily unavailable");
+  return snapshots.reduce((latest, snapshot) => snapshot.verifiedAt > latest.verifiedAt ? snapshot : latest);
+}
+var S6=new Set(["admin","poppin","support","dre","mari","kj","moderator","poppin.hq"]);function Zs(r){return String(r||"").trim().toLowerCase().replace(/^@/,"")}function Xs(r){return/^[a-z0-9._]{3,20}$/.test(r)&&!/^\.|\.$|\.\.|^anon\./.test(r)&&!S6.has(r)}function W9(r){return typeof r=="string"&&/^[A-Za-z0-9_-]{1,128}$/.test(r)}function K0(r){let e=String(r||"").trim();if(e.length>2048)return null;let t=e.toUpperCase();if(/^POP-[A-Z0-9]{6}$/.test(t))return{kind:"code",value:t};if(!e.toLowerCase().startsWith("whatspoppin://")){let n=Zs(e);return Xs(n)?{kind:"handle",value:n}:null}try{let n=new URL(e);if(n.protocol!=="whatspoppin:"||n.username||n.password||n.port||n.hash||n.search||n.pathname.includes("%"))return null;let s=n.pathname.slice(1);if(n.pathname!=="/"+s||s.includes("/"))return null;if(n.hostname==="friend"&&/^POP-[A-Z0-9]{6}$/.test(s))return{kind:"code",value:s};if(n.hostname==="user"&&Xs(s))return{kind:"handle",value:s}}catch{}return null}function W0(r){let e=String(r||"").trim();if(e.length>2048)return null;if(/^https?:\/\//i.test(e))try{let n=new URL(e);if(n.protocol!=="https:"||n.username||n.password||n.hash)return null;e=n.searchParams.get("join")||""}catch{return null}let t=/^(CIR-[A-Z0-9]{6})\.([A-Z0-9]{10})$/.exec(e.toUpperCase());return t?{id:t[1],key:t[2]}:null}function $a(r){let e="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",t="";for(;t.length<r;){let n=crypto.getRandomValues(new Uint8Array(r*2));for(let s of n)s<252&&t.length<r&&(t+=e[s%36])}return t}function Q9(r){return typeof r=="string"&&r.length<=4e4&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r)?r:""}function cn(r){let e=String(r?.code||"");return{"auth/email-already-in-use":"That email already has an account. Choose Log in.","auth/invalid-credential":"The email or password is incorrect.","auth/invalid-login-credentials":"The email or password is incorrect.","auth/wrong-password":"The email or password is incorrect.","auth/user-not-found":"The email or password is incorrect.","auth/weak-password":"Use a longer password with at least 8 characters.","auth/invalid-email":"Enter a valid email address.","auth/too-many-requests":"Too many attempts. Wait a moment and try again.","auth/quota-exceeded":"Firebase has reached its email limit. Try again later.","auth/operation-not-allowed":"This email action is unavailable. Contact support.","auth/network-request-failed":"Check your connection and try again.","auth/requires-recent-login":"Sign out and log in again before changing this.","permission-denied":"This action isn\u2019t allowed. Check verification and the current Firebase rules.",unavailable:"Connection interrupted. Your changes have not been confirmed. Try again.","already-exists":"That name or code was just claimed. Try another."}[e]||r?.message||"Couldn\u2019t complete that. Please try again."}var $9=zl({apiKey:"AIzaSyBXCqCuNjH_wy5hMwMJydH9z65Va90pzT4",projectId:"whatspoppin-161cf",authDomain:"whatspoppin-161cf.firebaseapp.com"}),Q0=class{constructor(){this.auth=IB($9),this.db=ff($9),this.cache=new Map,this.epoch=0}watchUser(e){return iu(this.auth,t=>{this.epoch++,this.cache.clear(),e(t?{uid:t.uid,email:t.email,verified:t.emailVerified}:null)})}watchCount(e,t){return J9({read:()=>K9(),onValue:e,onError:t})}async signup(email,password) {
   await su(this.auth,Ci);
   const credential = await AB(this.auth,email.trim(),password);
   return credential.user.uid;
@@ -5126,19 +5162,20 @@ This typically indicates that your device does not have a healthy Internet conne
   const showUnavailable = () => {
     if (request !== u) return;
     clearTimeout(l);
-    if (!status.dataset.verified) status.textContent = "Count temporarily unavailable";
+    if (!status.dataset.countedAt) status.textContent = "Count temporarily unavailable";
     retry.hidden = false;
   };
-  if (!status.dataset.verified) status.textContent = "Checking account count";
+  if (!status.dataset.countedAt) status.textContent = "Checking account count";
   retry.hidden = true;
   l = setTimeout(showUnavailable, 12000);
   i = r.watchCount(snapshot => {
     if (request !== u) return;
     clearTimeout(l);
+    if (Number(status.dataset.countedAt) > snapshot.verifiedAt) return;
     A(snapshot.value);
     const date = new Intl.DateTimeFormat("en-US", {month:"short", day:"numeric", year:"numeric"}).format(snapshot.verifiedAt);
     status.textContent = "Last counted " + date;
-    status.dataset.verified = "true";
+    status.dataset.countedAt = String(snapshot.verifiedAt);
     retry.hidden = true;
   }, showUnavailable);
 }
